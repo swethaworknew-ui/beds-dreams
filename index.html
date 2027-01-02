@@ -129,9 +129,10 @@
   .step h3{font-size:13.5px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--ink);margin:16px 0 10px}
   .step p{font-size:13.5px;line-height:1.75;color:var(--muted);font-weight:500;max-width:300px;margin:0 auto}
 
-  /* ---------- Closing video ---------- */
+  /* ---------- Closing video : compact and centred, never full-screen,
+     so the 720p film stays sharp on a laptop ---------- */
   .film{max-width:var(--wrap);margin:0 auto;padding:96px 28px 0}
-  .film-frame{position:relative;overflow:hidden;background:#2e2a24;aspect-ratio:16/9}
+  .film-frame{position:relative;overflow:hidden;background:#2e2a24;aspect-ratio:16/9;max-width:720px;margin:0 auto}
   .film-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .film-toggle{
     position:absolute;z-index:2;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;
@@ -140,8 +141,9 @@
   }
   .film-toggle:hover{background:rgba(24,20,14,.7)}
 
-  /* ---------- Client Work : one big tile, auto-playing, Prev / Next beside the title ---------- */
-  .work{max-width:var(--wrap);margin:0 auto;padding:96px 28px 0}
+  /* ---------- Client Work : one Reels tile (9:16, 1080 x 1920 shape) in the
+     centre, auto-playing, Prev / Next beside the title ---------- */
+  .work{max-width:var(--wrap);margin:0 auto;padding:84px 28px 0}
   .work-head{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:center}
   .work-head h2{font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink)}
   .work-nav{
@@ -153,13 +155,23 @@
   .work-nav:hover{background:var(--sage-deep);border-color:var(--sage-deep);color:var(--wa-ink)}
   .work-nav .arrow{font-size:15px;line-height:1;letter-spacing:0}
   .work .sub{margin:18px auto 0;max-width:600px;text-align:center;font-size:14.5px;line-height:1.8;color:var(--muted);font-weight:500}
-  .work-viewport{margin-top:44px;overflow:hidden;touch-action:pan-y}
+  /* One tall, narrow Reels tile in the centre. On a laptop its height is
+     also capped against the screen height, so the title, tile, caption
+     and dots stay in view together without scrolling. */
+  .work-viewport{width:min(400px,100%);margin:36px auto 0;overflow:hidden;touch-action:pan-y}
+  @media (min-width:701px){
+    .work-viewport{width:clamp(280px,calc((100dvh - 340px) * 9 / 16),400px)}
+  }
   .work-track{display:flex;transition:transform .65s cubic-bezier(.22,.61,.36,1)}
   .work-item{flex:0 0 100%;min-width:0}
-  .work-item .media{aspect-ratio:16/10;overflow:hidden;background:#ece7dc}
-  .work-item img,.work-item video{width:100%;height:100%;object-fit:cover;display:block}
-  .work-item figcaption{margin-top:20px;text-align:center;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--ink)}
-  .work-dots{margin-top:20px;display:flex;justify-content:center;gap:6px}
+  .work-item .media{
+    aspect-ratio:9/16;overflow:hidden;background:#201d19;border-radius:20px;
+    box-shadow:0 18px 44px rgba(28,26,23,.18);
+  }
+  /* Centre-crop to fill the Reels tile: no black bars, no stretching */
+  .work-item img,.work-item video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+  .work-item figcaption{margin-top:16px;text-align:center;font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--ink)}
+  .work-dots{margin-top:10px;display:flex;justify-content:center;gap:6px}
   .work-dot{
     width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;
@@ -286,14 +298,12 @@
     .how-inner{padding:0 20px 4px}
     .steps{grid-template-columns:1fr;gap:8px;margin-top:40px}
     .film{padding:68px 16px 0}
-    /* Taller crop than 16:9, but wide enough that the video's end-card words stay fully in frame */
-    .film-frame{aspect-ratio:4/3.6}
+    /* 16:9 at every size, so the whole film — end-card words included — stays in frame */
     .work{padding:68px 16px 0}
     .work-head{gap:12px;flex-wrap:nowrap}
     .work-head h2{font-size:19px;letter-spacing:2px}
     .work-nav{padding:10px 14px;font-size:10.5px;letter-spacing:1.4px;gap:6px}
-    .work-viewport{margin-top:34px}
-    .work-item .media{aspect-ratio:4/4.6}
+    .work-viewport{width:min(360px,100%);margin-top:28px}
     .work-lightbox-card{padding:60px 16px calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .work-lightbox-media img,.work-lightbox-media video{max-height:calc(100dvh - 224px)}
     .work-lightbox-wa{font-size:11px;letter-spacing:1.3px;padding:13px 18px;max-width:calc(100vw - 32px)}
@@ -452,15 +462,15 @@
   <div class="work-viewport" id="workViewport">
     <div class="work-track" id="workTrack">
       <figure class="work-item">
-        <div class="media"><button type="button" class="work-expand" aria-label="View Curtains full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-curtains.jpg" alt="Grey curtains with a sheer layer fitted in a client's home" loading="lazy" style="object-position:center 42%"></div>
+        <div class="media"><button type="button" class="work-expand" aria-label="View Curtains full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-curtains.jpg" alt="Grey curtains with a sheer layer fitted in a client's home" loading="lazy"></div>
         <figcaption>Curtains</figcaption>
       </figure>
       <figure class="work-item">
-        <div class="media"><button type="button" class="work-expand" aria-label="View Wooden Venetian Blinds full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-wooden-venetian-blinds.jpg" alt="Wooden venetian blinds fitted on staircase windows in a client's home" loading="lazy" style="object-position:center 38%"></div>
+        <div class="media"><button type="button" class="work-expand" aria-label="View Wooden Venetian Blinds full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-wooden-venetian-blinds.jpg" alt="Wooden venetian blinds fitted on staircase windows in a client's home" loading="lazy"></div>
         <figcaption>Wooden Venetian Blinds</figcaption>
       </figure>
       <figure class="work-item">
-        <div class="media"><button type="button" class="work-expand" aria-label="View Headboard full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-headboard.jpg" alt="Dark geometric panel headboard wall in a client's bedroom" loading="lazy" style="object-position:58% center"></div>
+        <div class="media"><button type="button" class="work-expand" aria-label="View Headboard full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><img src="assets/our-work-headboard.jpg" alt="Dark geometric panel headboard wall in a client's bedroom" loading="lazy"></div>
         <figcaption>Headboard</figcaption>
       </figure>
       <figure class="work-item">
@@ -468,11 +478,11 @@
         <figcaption>Living Room</figcaption>
       </figure>
       <figure class="work-item">
-        <div class="media"><button type="button" class="work-expand" aria-label="View Motorised Curtains full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><video class="work-video" src="assets/our-work-motorised-curtains.mp4" poster="assets/our-work-motorised-curtains-poster.jpg" muted loop playsinline webkit-playsinline controls preload="none" aria-label="Gold motorised curtains opening and closing by remote in a client's home" style="object-position:center 38%"></video><button type="button" class="video-play-overlay" aria-label="Play the Motorised Curtains video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+        <div class="media"><button type="button" class="work-expand" aria-label="View Motorised Curtains full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><video class="work-video" src="assets/our-work-motorised-curtains.mp4" poster="assets/our-work-motorised-curtains-poster.jpg" muted loop playsinline webkit-playsinline controls preload="none" aria-label="Gold motorised curtains opening and closing by remote in a client's home"></video><button type="button" class="video-play-overlay" aria-label="Play the Motorised Curtains video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
         <figcaption>Motorised Curtains</figcaption>
       </figure>
       <figure class="work-item">
-        <div class="media"><button type="button" class="work-expand" aria-label="View Bedroom full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><video class="work-video" src="assets/our-work-video.mp4" poster="assets/our-work-video-poster.jpg" muted loop playsinline webkit-playsinline controls preload="none" aria-label="Curtains and bedding finished in a client's pink bedroom" style="object-position:center 42%"></video><button type="button" class="video-play-overlay" aria-label="Play the Bedroom video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+        <div class="media"><button type="button" class="work-expand" aria-label="View Bedroom full-screen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><video class="work-video" src="assets/our-work-video.mp4" poster="assets/our-work-video-poster.jpg" muted loop playsinline webkit-playsinline controls preload="none" aria-label="Curtains and bedding finished in a client's pink bedroom"></video><button type="button" class="video-play-overlay" aria-label="Play the Bedroom video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
         <figcaption>Bedroom</figcaption>
       </figure>
     </div>
@@ -754,7 +764,7 @@
   } else if (!filmReducedMotion) {
     setVideoDesired(filmVideo, true);
   }
-  // Client Work: one big tile at a time. It auto-plays to the next
+  // Client Work: one Reels tile (9:16) at a time, in the centre. It auto-plays to the next
   // project every few seconds (longer on the two videos, so they can be
   // watched); tapping Prev / Next or a dot, or swiping, hands control to
   // the visitor and pauses the auto-play. Only the showing video plays,
